@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 //! Changelog entries read from local Git history.
 
-use std::{path::Path, process::Command};
+use std::{fs, path::Path, process::Command};
 
 /// One commit, with its Conventional Commit type and scope split out.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -93,6 +93,21 @@ pub fn load_git_log(root: &Path, limit: usize) -> (String, Vec<CommitEntry>) {
     (branch, commits)
 }
 
+/// Loads changelog entries from Git when `root/.git` exists, otherwise falls back to a bundled
+/// `release_changelog.txt` file (first line = release label, remaining lines = [`parse_log`] rows).
+pub fn load_changelog(root: &Path, limit: usize) -> (String, Vec<CommitEntry>) {
+    if root.join(".git").exists() {
+        return load_git_log(root, limit);
+    }
+
+    let Ok(file) = fs::read_to_string(root.join("release_changelog.txt")) else {
+        return ("release".to_owned(), Vec::new());
+    };
+    let (release, log) = file.split_once('\n').unwrap_or((&file, ""));
+    let entries = parse_log(log).into_iter().take(limit).collect();
+    (release.trim().to_owned(), entries)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -132,5 +147,30 @@ mod tests {
         assert_eq!(entries[0].author, "saitatter");
         assert_eq!(entries[0].kind, "docs");
         assert_eq!(entries[0].summary, "note | pipes");
+    }
+
+    #[test]
+    fn load_changelog_uses_bundled_file_without_git() {
+        let dir = std::env::temp_dir().join(format!(
+            "emu_launcher_changelog_test_{}",
+            std::process::id()
+        ));
+        let _ = fs::remove_dir_all(&dir);
+        fs::create_dir_all(&dir).unwrap();
+        assert!(load_changelog(&dir, 5).1.is_empty());
+
+        let s = SEPARATOR;
+        fs::write(
+            dir.join("release_changelog.txt"),
+            format!("v0.2.0\r\naabbccd{s}2026-12-07{s}Author{s}fix(launcher): bundle notes\r\n1122334{s}2026-12-06{s}Author{s}docs: update\r\n"),
+        )
+        .unwrap();
+        let (version, entries) = load_changelog(&dir, 1);
+        assert_eq!(version, "v0.2.0");
+        assert_eq!(entries.len(), 1);
+        assert_eq!(entries[0].kind, "fix");
+        assert_eq!(entries[0].scope, "launcher");
+        assert_eq!(entries[0].summary, "bundle notes");
+        let _ = fs::remove_dir_all(&dir);
     }
 }
