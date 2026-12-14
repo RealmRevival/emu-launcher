@@ -5,6 +5,7 @@
 //! [`shell`] parts and [`components`]. Every color comes from the theme, so a
 //! game changes its look by overriding [`Theme`] fields only.
 
+pub mod changelog_card;
 pub mod components;
 pub mod gm_console;
 pub mod input;
@@ -12,6 +13,7 @@ pub mod options_panel;
 pub mod shell;
 pub mod theme;
 
+pub use changelog_card::changelog_card;
 pub use gm_console::{GmConsole, GmConsoleEvent};
 pub use input::{TextInput, TextInputEvent};
 pub use options_panel::{OptionsEvent, OptionsPanel};
