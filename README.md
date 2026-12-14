@@ -11,20 +11,20 @@ Build a Windows launcher in Rust with [GPUI](https://www.gpui.rs/). The kit hand
 
 [TERA Online](https://github.com/RealmRevival/tera-server-emulator) and [Dark Blood Online](https://github.com/RealmRevival/darkblood-server-emulator) use the same shell. Select an image to see it at full size.
 
-| TERA Online ? News & Server | Dark Blood Online ? News & Server |
+| TERA Online · News & Server | Dark Blood Online · News & Server |
 | :---: | :---: |
 | [![TERA changelog and connection controls](https://raw.githubusercontent.com/RealmRevival/emu-launcher/main/docs/screenshots/tera.png)](https://raw.githubusercontent.com/RealmRevival/emu-launcher/main/docs/screenshots/tera.png) | [![Dark Blood changelog and connection controls](https://raw.githubusercontent.com/RealmRevival/emu-launcher/main/docs/screenshots/darkblood.png)](https://raw.githubusercontent.com/RealmRevival/emu-launcher/main/docs/screenshots/darkblood.png) |
 
 <details>
 <summary>Compare server options and client patches</summary>
 
-| TERA Online ? Server Options | Dark Blood Online ? Patches & Hacks |
+| TERA Online · Server Options | Dark Blood Online · Patches & Hacks |
 | :---: | :---: |
 | [![TERA configuration panel](https://raw.githubusercontent.com/RealmRevival/emu-launcher/main/docs/screenshots/tera-options.png)](https://raw.githubusercontent.com/RealmRevival/emu-launcher/main/docs/screenshots/tera-options.png) | [![Dark Blood configuration panel](https://raw.githubusercontent.com/RealmRevival/emu-launcher/main/docs/screenshots/darkblood-options.png)](https://raw.githubusercontent.com/RealmRevival/emu-launcher/main/docs/screenshots/darkblood-options.png) |
 
 </details>
 
-*Rendered from the two launchers? GPUI views in a headless test with default settings and no game client connected.*
+*These previews use the actual GPUI views rendered in a headless test with default settings and no game client connected.*
 
 ## Install
 
