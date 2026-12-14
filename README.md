@@ -1,13 +1,13 @@
 # emu-launcher
 
-[![CI](https://github.com/saitatter/emu-launcher/actions/workflows/ci.yml/badge.svg)](https://github.com/saitatter/emu-launcher/actions/workflows/ci.yml)
+[![CI](https://github.com/RealmRevival/emu-launcher/actions/workflows/ci.yml/badge.svg)](https://github.com/RealmRevival/emu-launcher/actions/workflows/ci.yml)
 [![crates.io](https://img.shields.io/crates/v/emu-launcher-core?label=crates.io)](https://crates.io/crates/emu-launcher-core)
 [![docs.rs](https://img.shields.io/docsrs/emu-launcher-core?label=docs.rs)](https://docs.rs/emu-launcher-core)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 
 A Rust launcher kit for open-source game server emulators: the services and the [GPUI](https://www.gpui.rs/) interface every emulator launcher needs, so each game keeps only a thin binary with its branding, theme, client launch, server options and GM commands.
 
-Used by [`tera-launcher`](https://github.com/saitatter/tera-server-emulator) and [`darkblood-launcher`](https://github.com/saitatter/darkblood-server-emulator).
+Used by [`tera-launcher`](https://github.com/RealmRevival/tera-server-emulator) and [`darkblood-launcher`](https://github.com/RealmRevival/darkblood-server-emulator).
 
 ## Install
 
@@ -45,7 +45,7 @@ gpui::Application::new().run(move |cx| {
 });
 ```
 
-[`tera-launcher`](https://github.com/saitatter/tera-server-emulator/tree/main/crates/launcher) is a complete example.
+[`tera-launcher`](https://github.com/RealmRevival/tera-server-emulator/tree/main/crates/launcher) is a complete example.
 
 <details>
 <summary><b>Theming</b></summary>
@@ -76,7 +76,7 @@ emu-launcher-core = { path = "../emu-launcher/crates/emu-launcher-core" }
 emu-launcher-ui = { path = "../emu-launcher/crates/emu-launcher-ui" }
 ```
 
-A game that still depends on a Git tag patches `[patch."https://github.com/saitatter/emu-launcher"]` instead. Remove the override and depend on a released version before publishing the game.
+A game that still depends on a Git tag patches `[patch."https://github.com/RealmRevival/emu-launcher"]` instead. Remove the override and depend on a released version before publishing the game.
 
 </details>
 
