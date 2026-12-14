@@ -2,10 +2,10 @@
 //! Unified HTTP JSON client for emulator server status and GM command execution.
 //!
 //! Every game server exposes two lightweight HTTP endpoints on its status/bridge port:
-//! - `GET /api/status` -> [`ServerStatus`] (server label, online [`OnlinePlayer`] list, optional live commands)
+//! - `GET /api/status` -> [`ServerStatus`] (or any game-specific type via [`GmBridgeClient::status_as`])
 //! - `POST /api/gm/command` with [`GmCommandRequest`] -> [`GmCommandReply`]
 
-use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use std::{io, time::Duration};
 
 const DEFAULT_TIMEOUT: Duration = Duration::from_secs(3);
@@ -14,35 +14,23 @@ fn default_true() -> bool {
     true
 }
 
-/// An online character reported by `GET /api/status`.
+/// Minimal online character entry reported by `GET /api/status`.
+///
+/// Games that expose extra fields (level, zone, quests, client port, etc.)
+/// should define their own types and call [`GmBridgeClient::status_as`].
 #[derive(Clone, Debug, Default, Deserialize, Serialize, PartialEq, Eq)]
 pub struct OnlinePlayer {
     pub name: String,
-    #[serde(default)]
-    pub char_id: i64,
-    #[serde(default)]
-    pub level: i32,
-    /// Client's local TCP source port, if the server tracks it (used by games
-    /// that also support an in-client hook channel).
-    #[serde(default)]
-    pub client_port: u16,
-    /// Active quest IDs on this character, if reported by the server.
-    #[serde(default)]
-    pub active_quests: Vec<String>,
-    /// Completed quest IDs on this character, if reported by the server.
-    #[serde(default)]
-    pub completed_quests: Vec<String>,
 }
 
-/// Snapshot returned by `GET /api/status`.
+/// Minimal snapshot returned by `GET /api/status`.
 #[derive(Clone, Debug, Default, Deserialize, Serialize, PartialEq, Eq)]
-pub struct ServerStatus {
+#[serde(bound(deserialize = "P: Deserialize<'de>"))]
+pub struct ServerStatus<P = OnlinePlayer> {
     #[serde(default)]
     pub server: String,
-    #[serde(default)]
-    pub players: Vec<OnlinePlayer>,
-    #[serde(default)]
-    pub live_commands: Vec<String>,
+    #[serde(default = "Vec::new")]
+    pub players: Vec<P>,
 }
 
 /// Payload sent to `POST /api/gm/command`.
@@ -108,8 +96,13 @@ impl GmBridgeClient {
             .into()
     }
 
-    /// Queries `GET /api/status`.
+    /// Queries `GET /api/status` and decodes the minimal [`ServerStatus`].
     pub fn status(&self) -> io::Result<ServerStatus> {
+        self.status_as()
+    }
+
+    /// Queries `GET /api/status` and decodes a game-specific status payload `T`.
+    pub fn status_as<T: DeserializeOwned>(&self) -> io::Result<T> {
         let url = format!("{}/api/status", self.base_url);
         let mut response = self
             .agent()
@@ -233,7 +226,7 @@ mod tests {
     #[test]
     fn parses_status_and_exec_replies() {
         let status_port = serve_once(
-            r#"{"server":"TestEmu","players":[{"name":"Alice","char_id":7,"level":60,"client_port":54321}],"live_commands":["dualskill"]}"#,
+            r#"{"server":"TestEmu","players":[{"name":"Alice","level":60}],"extra":"ignored"}"#,
             "200 OK",
         );
         let client = GmBridgeClient::localhost(status_port);
@@ -241,9 +234,20 @@ mod tests {
         assert_eq!(status.server, "TestEmu");
         assert_eq!(status.players.len(), 1);
         assert_eq!(status.players[0].name, "Alice");
-        assert_eq!(status.players[0].char_id, 7);
-        assert_eq!(status.players[0].client_port, 54321);
-        assert_eq!(status.live_commands, ["dualskill"]);
+
+        #[derive(Deserialize)]
+        struct CustomPlayer {
+            name: String,
+            level: i32,
+        }
+        let custom_port = serve_once(
+            r#"{"server":"TestEmu","players":[{"name":"Alice","level":60}]}"#,
+            "200 OK",
+        );
+        let custom: ServerStatus<CustomPlayer> =
+            GmBridgeClient::localhost(custom_port).status_as().unwrap();
+        assert_eq!(custom.players[0].name, "Alice");
+        assert_eq!(custom.players[0].level, 60);
 
         let cmd_port = serve_once(r#"{"message":"Granted 1000 gold."}"#, "200 OK");
         let reply = GmBridgeClient::localhost(cmd_port)

@@ -4,6 +4,11 @@ All notable changes to the launcher kit. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-14
+
+### Changed
+- `gm_bridge`: removed game-specific fields (`char_id`, `level`, `client_port`, `active_quests`, `completed_quests`, `live_commands`) from generic `OnlinePlayer` and `ServerStatus`; added generic `ServerStatus<P = OnlinePlayer>` and `GmBridgeClient::status_as<T>()` so each game defines its own status schema.
+
 ## [0.5.0] - 2026-12-14
 
 ### Added
