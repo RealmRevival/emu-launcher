@@ -4,7 +4,11 @@ All notable changes to the launcher kit. The format follows [Keep a Changelog](h
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-14
+
 ### Added
+- `changelog`: `load_changelog` helper that reads Git history when `.git` is present and falls back to a bundled `release_changelog.txt` in portable builds.
+- `changelog_card`: shared paginated GPUI changelog card component (`emu_launcher_ui::changelog_card`) with vertical scrollbar and configurable header actions.
 - `gm_bridge`: optional `active_quests` and `completed_quests` lists on `OnlinePlayer` (`#[serde(default)]`) so launchers can populate live quest pickers.
 - `components`: reusable `vertical_scrollbar` (paired with GPUI `ScrollHandle`, clickable track, draggable thumb, auto-hiding thumb) and `checkbox_animated` (smooth `ease_out_quint` check/uncheck fill and checkmark transition).
 - `gm_console`: `GmConsole::set_param_choices` for runtime dropdown updates, vertical scrollbars on the command list, detail pane, and parameter picker, plus a Python-style searchable + categorized parameter picker popup (`Search <Param>:`, `Category: [All ▾]`, two-column monospace rows, Enter-to-select, match count footer).
