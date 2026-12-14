@@ -5,16 +5,33 @@
 [![docs.rs](https://img.shields.io/docsrs/emu-launcher-core?label=docs.rs)](https://docs.rs/emu-launcher-core)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
 
-A Rust launcher kit for open-source game server emulators: the services and the [GPUI](https://www.gpui.rs/) interface every emulator launcher needs, so each game keeps only a thin binary with its branding, theme, client launch, server options and GM commands.
+Build a Windows launcher in Rust with [GPUI](https://www.gpui.rs/). The kit handles configuration, server processes, updates and shared controls. Each game supplies its theme, client startup, options and GM commands.
 
-Used by [`tera-launcher`](https://github.com/RealmRevival/tera-server-emulator) and [`darkblood-launcher`](https://github.com/RealmRevival/darkblood-server-emulator).
+## Launcher gallery
+
+[TERA Online](https://github.com/RealmRevival/tera-server-emulator) and [Dark Blood Online](https://github.com/RealmRevival/darkblood-server-emulator) use the same shell. Select an image to see it at full size.
+
+| TERA Online ? News & Server | Dark Blood Online ? News & Server |
+| :---: | :---: |
+| [![TERA changelog and connection controls](https://raw.githubusercontent.com/RealmRevival/emu-launcher/main/docs/screenshots/tera.png)](https://raw.githubusercontent.com/RealmRevival/emu-launcher/main/docs/screenshots/tera.png) | [![Dark Blood changelog and connection controls](https://raw.githubusercontent.com/RealmRevival/emu-launcher/main/docs/screenshots/darkblood.png)](https://raw.githubusercontent.com/RealmRevival/emu-launcher/main/docs/screenshots/darkblood.png) |
+
+<details>
+<summary>Compare server options and client patches</summary>
+
+| TERA Online ? Server Options | Dark Blood Online ? Patches & Hacks |
+| :---: | :---: |
+| [![TERA configuration panel](https://raw.githubusercontent.com/RealmRevival/emu-launcher/main/docs/screenshots/tera-options.png)](https://raw.githubusercontent.com/RealmRevival/emu-launcher/main/docs/screenshots/tera-options.png) | [![Dark Blood configuration panel](https://raw.githubusercontent.com/RealmRevival/emu-launcher/main/docs/screenshots/darkblood-options.png)](https://raw.githubusercontent.com/RealmRevival/emu-launcher/main/docs/screenshots/darkblood-options.png) |
+
+</details>
+
+*Rendered from the two launchers? GPUI views in a headless test with default settings and no game client connected.*
 
 ## Install
 
 ```toml
 [dependencies]
-emu-launcher-core = "0.3"
-emu-launcher-ui = "0.3"
+emu-launcher-core = "0.4"
+emu-launcher-ui = "0.4"
 gpui = { version = "=0.2.2", default-features = false }
 ```
 
